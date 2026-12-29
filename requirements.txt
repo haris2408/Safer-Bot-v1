@@ -1,0 +1,8 @@
+selenium>=4.47
+gspread>=6.2
+google-auth>=2.56
+openpyxl>=3.1
+filelock>=3.32
+requests>=2.34
+psutil>=7.2
+pytest>=8

@@ -1,0 +1,7 @@
+creds.json
+__pycache__/
+*.pyc
+safer_progress.db
+safer_progress.db-wal
+safer_progress.db-shm
+*.log

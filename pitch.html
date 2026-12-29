@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: #26313F;
+  }
+  .page {
+    width: 8.5in; height: 11in;
+    padding: 0.55in 0.65in;
+    page-break-after: always;
+    position: relative;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* ---------- shared ---------- */
+  .navy { color: #1F3A5F; }
+  .gold { color: #C99A2E; }
+  h1, h2, h3, p { margin: 0; }
+  .rule { height: 3px; background: linear-gradient(90deg,#1F3A5F,#C99A2E); border-radius: 2px; }
+
+  /* ---------- PAGE 1 ---------- */
+  .header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 6px;
+  }
+  .wordmark { font-size: 20px; font-weight: 800; color: #1F3A5F; letter-spacing: 0.5px; }
+  .wordmark span { color: #C99A2E; }
+  .tag { font-size: 9.5px; color: #6B7789; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  .hero {
+    margin-top: 26px;
+    background: linear-gradient(135deg,#1F3A5F 0%, #244169 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 30px 34px;
+  }
+  .hero h1 { font-size: 27px; line-height: 1.28; font-weight: 800; }
+  .hero .accent { color: #E6BE5C; }
+  .hero p { margin-top: 12px; font-size: 12.5px; line-height: 1.55; color: #D8E0EC; max-width: 92%; }
+
+  .section-title {
+    font-size: 15px; font-weight: 800; color: #1F3A5F;
+    margin-top: 26px; margin-bottom: 4px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .section-sub { font-size: 10.5px; color: #6B7789; margin-bottom: 14px; }
+
+  .pain-grid {
+    display: flex; gap: 12px; margin-top: 6px;
+  }
+  .pain-card {
+    flex: 1;
+    background: #F7F3E9;
+    border: 1px solid #EADFC0;
+    border-radius: 10px;
+    padding: 14px 13px;
+  }
+  .pain-card .icon { font-size: 19px; }
+  .pain-card h3 { font-size: 11.3px; font-weight: 800; color: #1F3A5F; margin-top: 6px; }
+  .pain-card p { font-size: 9.6px; color: #55606E; margin-top: 5px; line-height: 1.45; }
+
+  .services-grid {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;
+  }
+  .service-pill {
+    width: 48.7%;
+    display: flex; align-items: flex-start; gap: 9px;
+    background: #F4F6F9; border-radius: 9px; padding: 10px 12px;
+  }
+  .service-pill .dot {
+    min-width: 8px; height: 8px; border-radius: 50%;
+    background: #C99A2E; margin-top: 5px;
+  }
+  .service-pill span { font-size: 10.3px; color: #33404F; line-height: 1.4; }
+  .service-pill b { color: #1F3A5F; }
+
+  .footer-strip {
+    position: absolute; bottom: 0.55in; left: 0.65in; right: 0.65in;
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 10px; border-top: 1px solid #E3E7ED;
+    font-size: 8.7px; color: #8A94A3;
+  }
+
+  /* ---------- PAGE 2 ---------- */
+  .p2-title { font-size: 21px; font-weight: 800; color: #1F3A5F; }
+  .p2-sub { font-size: 11px; color: #6B7789; margin-top: 4px; margin-bottom: 20px; }
+
+  .steps { display: flex; gap: 10px; margin-top: 8px; margin-bottom: 8px; }
+  .step {
+    flex: 1; background: #fff; border: 1.5px solid #1F3A5F; border-radius: 10px;
+    padding: 14px 11px; position: relative;
+  }
+  .step .num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #1F3A5F; color: #fff; font-weight: 800; font-size: 12px;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 8px;
+  }
+  .step h4 { font-size: 10.7px; font-weight: 800; color: #1F3A5F; }
+  .step p { font-size: 9.2px; color: #55606E; margin-top: 5px; line-height: 1.4; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  th {
+    background: #1F3A5F; color: #fff; font-size: 9.7px; text-align: left;
+    padding: 8px 10px; text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  td { font-size: 9.7px; padding: 7px 10px; color: #33404F; border-bottom: 1px solid #EBEDF1; }
+  tr:nth-child(even) td { background: #F7F8FA; }
+
+  .two-col { display: flex; gap: 16px; margin-top: 6px; }
+  .two-col .col { flex: 1; }
+
+  .callout {
+    margin-top: 18px;
+    background: #FBF6E9;
+    border: 1px solid #EADFC0;
+    border-left: 5px solid #C99A2E;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .callout b { color: #1F3A5F; font-size: 11px; }
+  .callout p { font-size: 10px; color: #55606E; margin-top: 5px; line-height: 1.5; }
+
+  .cta {
+    margin-top: 20px;
+    background: linear-gradient(135deg,#1F3A5F,#244169);
+    border-radius: 12px;
+    padding: 20px 24px;
+    color: #fff;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cta h3 { font-size: 15px; font-weight: 800; }
+  .cta p { font-size: 9.8px; color: #D8E0EC; margin-top: 5px; }
+  .cta .badge {
+    background: #C99A2E; color: #1F3A5F; font-weight: 800; font-size: 11px;
+    padding: 10px 18px; border-radius: 24px; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="page">
+  <div class="header">
+    <div>
+      <div class="wordmark">THE MULTIVERSE <span>SOLUTIONS</span></div>
+      <div class="tag">Truck Dispatch Services</div>
+    </div>
+    <div style="text-align:right; font-size:9.5px; color:#6B7789; line-height:1.6;">
+      &nbsp;
+    </div>
+  </div>
+  <div class="rule"></div>
+
+  <div class="hero">
+    <h1>Stop Chasing Loads.<br><span class="accent">Start Running Your Business.</span></h1>
+    <p>We're a dedicated truck dispatch service built for small carriers and owner-operators. One
+    personal dispatcher, working 24/7 to find you the highest-paying loads, handle your paperwork,
+    and keep your truck moving — so you can focus on driving, not searching.</p>
+  </div>
+
+  <div class="section-title">The Problem Every Small Carrier Faces</div>
+  <div class="section-sub">If any of this sounds familiar, you're leaving money on the table every single week.</div>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="icon">⏱</div>
+      <h3>Hours Lost Searching</h3>
+      <p>Every hour spent scrolling load boards is an hour you're not driving, resting, or earning.</p>
+    </div>
+    <div class="pain-card">
+      <div class="icon">📉</div>
+      <h3>Under-Negotiated Rates</h3>
+      <p>Without leverage or time to shop multiple brokers, you settle for the first offer — not the best one.</p>
+    </div>
+    <div class="pain-card">
+      <div class="icon">📄</div>
+      <h3>Paperwork Overload</h3>
+      <p>Rate confirmations, BOLs, invoices, detention claims — it piles up while you're on the road.</p>
+    </div>
+    <div class="pain-card">
+      <div class="icon">💸</div>
+      <h3>Cash Flow Stress</h3>
+      <p>Waiting 30 days to get paid, with no one pushing for quick pay or factoring on your behalf.</p>
+    </div>
+  </div>
+
+  <div class="section-title">What You Get With Multiverse Solutions</div>
+  <div class="section-sub">A single point of contact who works for you — not a call center, not a bot.</div>
+  <div class="services-grid">
+    <div class="service-pill"><div class="dot"></div><span><b>Personal Dispatcher, 24/7</b> — a dedicated dispatcher handles only 3–5 trucks, so you get real attention, not a queue.</span></div>
+    <div class="service-pill"><div class="dot"></div><span><b>Top-Rate Negotiation</b> — we push every broker for the highest paying load on your lane, every time.</span></div>
+    <div class="service-pill"><div class="dot"></div><span><b>Full Paperwork Handling</b> — rate confirmations, invoicing, detention/layover/TONU claims, all managed for you.</span></div>
+    <div class="service-pill"><div class="dot"></div><span><b>Quick Pay & Factoring Help</b> — we chase faster payment options so your cash flow doesn't suffer.</span></div>
+    <div class="service-pill"><div class="dot"></div><span><b>Multiple Load Options</b> — you always choose the load. No forced dispatch, ever.</span></div>
+    <div class="service-pill"><div class="dot"></div><span><b>Direct-to-You Payment</b> — loads are booked under your own MC. Money goes straight into your account.</span></div>
+  </div>
+
+  <div class="footer-strip">
+    <span>Multiverse Solutions LLC — Truck Dispatch Services</span>
+    <span>Page 1 of 2</span>
+  </div>
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="page">
+  <div class="p2-title">How It Works &amp; What It Costs</div>
+  <div class="p2-sub">No hidden fees. No long-term commitment. You only pay when you get paid.</div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <h4>Quick Call</h4>
+      <p>We learn your truck type, lanes, and preferences — takes 5 minutes.</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <h4>Send 4 Documents</h4>
+      <p>MC Authority, W-9, Certificate of Insurance, and NOA / Voided Check.</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h4>Meet Your Dispatcher</h4>
+      <p>A dedicated dispatcher is assigned to you personally — your single point of contact.</p>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <h4>Start Hauling</h4>
+      <p>Receive multiple load options daily. You pick. You drive. We handle the rest.</p>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:22px;">Simple, Transparent Pricing</div>
+  <div class="section-sub">Our fee is commission-based — we only earn when you do. The more trucks you run with us, the lower your rate.</div>
+
+  <table>
+    <tr><th>Equipment Category</th><th>1 Truck</th><th>2 Trucks</th><th>3+ Trucks</th></tr>
+    <tr><td>Box Truck / Non-CDL Hotshot</td><td>5% or $250</td><td>4% or $200/truck</td><td>4% or $175/truck</td></tr>
+    <tr><td>Dry Van / Reefer / Power Only / CDL Hotshot</td><td>5% or $200</td><td>4% or $200/truck</td><td>4% or $175/truck</td></tr>
+    <tr><td>Flatbed / Step Deck / Flatbed Maxi</td><td>5%</td><td>4%</td><td>3%</td></tr>
+  </table>
+
+  <div class="two-col">
+    <div class="col">
+      <div class="section-title" style="margin-top:22px;">What Carriers Like You Are Earning</div>
+      <table>
+        <tr><th>Equipment</th><th>Avg Weekly Gross (48 states)</th></tr>
+        <tr><td>Dry Van</td><td>$7,000 – $10,000</td></tr>
+        <tr><td>Reefer</td><td>$8,500 – $10,500</td></tr>
+        <tr><td>Flatbed / Step Deck</td><td>$7,000 – $10,000</td></tr>
+        <tr><td>Box Truck</td><td>$4,500 – $6,500</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>Zero-Risk Guarantee</b>
+    <p>We don't lock carriers into contracts. Try us for one truck, one trial week — if you're not satisfied,
+    walk away any time, no penalty. And if you refer a fellow carrier who signs on, you earn up to <b>$300</b>
+    or a permanent <b>3% discount</b> on your own invoice.</p>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h3>Ready to Put a Real Dispatcher on Your Team?</h3>
+      <p>Give us a call at <b>302-217-6076</b></p>
+    </div>
+    <div class="badge">GET STARTED TODAY</div>
+  </div>
+</div>
+
+</body>
+</html>
